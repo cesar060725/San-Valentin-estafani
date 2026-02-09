@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Estefani Romero - San Valentín</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d1b1b 50%, #1a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Partículas de corazón flotantes */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 107, 0.6);
+            animation: float 10s infinite ease-in-out;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .book-container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            perspective: 1500px;
+        }
+
+        .page {
+            background: linear-gradient(145deg, #fff5f5 0%, #ffe0e0 100%);
+            margin: 30px 0;
+            padding: 60px 50px;
+            border-radius: 15px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 0 100px rgba(255,200,200,0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px) rotateX(-10deg);
+            border: 1px solid rgba(255,182,193,0.3);
+        }
+
+        .page.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ffb4b4, #ff6b6b);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            color: #ff6b6b;
+            opacity: 0.6;
+        }
+
+        /* Tipografía */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5em;
+            text-align: center;
+            color: #c92a2a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.1), 0 0 10px rgba(255,107,107,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.1), 0 0 30px rgba(255,107,107,0.6); }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #d63031;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #4a4a4a;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .highlight {
+            color: #c92a2a;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2em;
+            color: #c92a2a;
+            text-align: right;
+        }
+
+        /* Página especial de propuesta */
+        .proposal-page {
+            background: linear-gradient(145deg, #fff0f3 0%, #ffe5e9 100%);
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .proposal-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            color: #c92a2a;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            font-family: 'Playfair Display', serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a5a);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        .btn-no {
+            background: transparent;
+            color: #888;
+            border: 2px solid #ddd;
+        }
+
+        .btn-no:hover {
+            background: #f0f0f0;
+        }
+
+        /* Decoraciones */
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.3;
+        }
+
+        .top-left {
+            top: 20px;
+            left: 20px;
+            border-top: 3px solid #ff6b6b;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .top-right {
+            top: 20px;
+            right: 20px;
+            border-top: 3px solid #ff6b6b;
+            border-right: 3px solid #ff6b6b;
+        }
+
+        .bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-bottom: 3px solid #ff6b6b;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-bottom: 3px solid #ff6b6b;
+            border-right: 3px solid #ff6b6b;
+        }
+
+        /* Efecto de sobre */
+        .envelope-intro {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .envelope-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .start-btn {
+            margin-top: 30px;
+            padding: 15px 50px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a5a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5em; }
+            .content { font-size: 1.1em; }
+            .proposal-text { font-size: 2em; }
+            .page { padding: 40px 25px; }
+            .btn-container { flex-direction: column; gap: 15px; }
+        }
+
+        /* Efecto de confeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .response-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5em;
+            color: #2ecc71;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corazones flotantes -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Intro -->
+    <div class="envelope-intro" id="intro">
+        <div class="envelope-icon">💌</div>
+        <h1 style="color: white; font-size: 2.5em;">Una carta para ti...</h1>
+        <p style="color: #ffb4b4; font-size: 1.2em; margin-top: 10px;">Estefani Romero</p>
+        <button class="start-btn" onclick="startLetter()">Abrir Carta de Amor</button>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="book-container hidden" id="book">
+        
+        <!-- Página 1 -->
+        <div class="page" id="page1">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <h1>Estefani</h1>
+            <p class="subtitle">Mi inspiración, mi alegría</p>
+            
+            <div class="content">
+                <p>
+                    Desde que llegaste a mi vida, descubrí que el amor no es solo un sentimiento, 
+                    es una <span class="highlight">revolución silenciosa</span> en el corazón. 
+                    Eres esa melodía que no puedo dejar de escuchar, esa poesía que se escribe 
+                    sola cada vez que pienso en ti.
+                </p>
+                <br>
+                <p>
+                    Tu nombre se ha convertido en mi palabra favorita, y tu sonrisa... 
+                    tu sonrisa es el amanecer que ilumina incluso mis días más grises.
+                </p>
+            </div>
+            
+            <div class="signature">Con admiración profunda...</div>
+            <span class="page-number">1</span>
+        </div>
+
+        <!-- Página 2 -->
+        <div class="page" id="page2">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <h1>Eres Mi Refugio</h1>
+            <p class="subtitle">Dulzura y pasión entrelazadas</p>
+            
+            <div class="content">
+                <p>
+                    Hay algo mágico en la forma en que mi alma reconoce la tuya. 
+                    Es como si el universo conspirara para que nuestros caminos se cruzaran, 
+                    y ahora no puedo imaginar un destino donde tú no seas la protagonista.
+                </p>
+                <br>
+                <p>
+                    Me enamora tu fuerza y tu ternura, esa combinación perfecta de 
+                    <span class="highlight">fuego y dulzura</span> que hace que cada momento 
+                    contigo sea único. Eres el sueño del que no quiero despertar, 
+                    la realidad más hermosa que jamás imaginé.
+                </p>
+            </div>
+            
+            <div class="signature">Cada día más tuyo...</div>
+            <span class="page-number">2</span>
+        </div>
+
+        <!-- Página 3 -->
+        <div class="page" id="page3">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <h1>Mi Promesa</h1>
+            <p class="subtitle">Más allá de las palabras</p>
+            
+            <div class="content">
+                <p>
+                    Prometo valorar cada instante a tu lado, cuidar tus sueños como si fueran míos, 
+                    y amarte no solo en los días de sol, sino también en las tormentas. 
+                    Porque el amor verdadero, Estefani, se demuestra en los detalles pequeños, 
+                    en los silencios cómplices, en las miradas que lo dicen todo.
+                </p>
+                <br>
+                <p>
+                    Quiero ser quien te haga reír cuando el mundo pese demasiado, 
+                    quien te abrace cuando necesites calor, y quien celebre cada uno 
+                    de tus triunfos como si fueran propios. <span class="highlight">Eres mi persona favorita.</span>
+                </p>
+            </div>
+            
+            <div class="signature">Para siempre...</div>
+            <span class="page-number">3</span>
+        </div>
+
+        <!-- Página 4 - Propuesta -->
+        <div class="page proposal-page" id="page4">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <div class="proposal-text">
+                Estefani Romero...<br>
+                ¿Quieres ser mi San Valentín?
+            </div>
+            
+            <div class="btn-container" id="buttons">
+                <button class="btn btn-yes" onclick="sayYes()">¡Sí, mil veces sí! ❤️</button>
+                <button class="btn btn-no" onmouseover="moveButton(this)" onclick="sayNo()">No...</button>
+            </div>
+            
+            <div class="response-message" id="response">
+                ¡Has hecho el hombre más feliz del mundo! 💕<br>
+                <span style="font-size: 0.6em;">Nuestro primer San Valentín juntos...</span>
+            </div>
+            
+            <span class="page-number">4</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const hearts = ['❤️', '💖', '💕', '💗', '💝', '💘'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 13000);
+            }, 800);
+        }
+
+        createHearts();
+
+        // Iniciar carta
+        function startLetter() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('book').classList.remove('hidden');
+            
+            // Revelar páginas secuencialmente
+            setTimeout(() => document.getElementById('page1').classList.add('visible'), 300);
+            setTimeout(() => document.getElementById('page2').classList.add('visible'), 800);
+            setTimeout(() => document.getElementById('page3').classList.add('visible'), 1300);
+            setTimeout(() => document.getElementById('page4').classList.add('visible'), 1800);
+        }
+
+        // Botón Sí
+        function sayYes() {
+            // Confeti
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => createConfetti(), i * 50);
+            }
+            
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('response').style.display = 'block';
+            
+            // Más corazones
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => createFloatingHeart(), i * 100);
+            }
+        }
+
+        // Botón No (huye)
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '1000';
+        }
+
+        function sayNo() {
+            moveButton(document.querySelector('.btn-no'));
+            alert('¡Esa no es la respuesta correcta! 😢 Intenta de nuevo...');
+        }
+
+        // Efecto confeti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.fontSize = '30px';
+            heart.style.zIndex = '999';
+            heart.style.animation = 'float 4s linear forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Scroll suave entre páginas
+        document.addEventListener('scroll', () => {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                const rect = page.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    page.style.opacity = '1';
+                    page.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
